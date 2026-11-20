@@ -26,3 +26,8 @@
 ## 2026-10-10 版本提升至 1.1.6 并发布
 - 改动：`ImageViewer.csproj` 的 `<Version>` 1.1.4 → 1.1.6（补上 v1.1.5 遗漏的版本号同步）。
 - 验证：`tools\test.ps1 -Build` → 124/124 通过、0 警告；`tools\release.ps1 -Tag v1.1.6 -CreateTag` → `dist\ImageViewer-1.1.6-win-x64.zip`，Release exe 版本 1.1.6；已推送 main 与 tag v1.1.6 触发 CI 发布。
+
+## 2026-11-20 源码包排除开发过程记录
+
+- 改动：源码包只保留源码、构建输入与 README。新建 `.gitattributes`，排除 `AGENTS.md`、`.opencode/`、`.github/`、`docs/`；README 保留。
+- 验证：`git archive --worktree-attributes HEAD` 确认包内无 .github/、docs/、AGENTS.md 等开发记录；Path2Ico 源码包解压后 `dotnet build` 0 错误。
